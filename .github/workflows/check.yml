@@ -9,13 +9,13 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: PHP syntax
         run: |
           docker run --rm -v "$PWD:/app:ro" php:8.3-cli sh -c 'set -e; find /app -name "*.php" -exec php -l {} \; >/dev/null; php /app/tests/appearance-contract.php; php /app/tests/host-domain-contract.php; php /app/tests/login-host-contract.php; php /app/tests/login-slides-contract.php'
       - name: Isolated Composer path-package discovery
         run: sh tests/composer-path-discovery.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Unit and contract tests
